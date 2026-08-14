@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { PageHero } from '@/components/PageHero';
-import { supabase } from '@/lib/supabase-client';
+import { db } from '@/lib/firebase';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { products } from '@/constants/site';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
@@ -12,6 +13,7 @@ export default function InquiryPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus('loading');
     setErrorMsg('');
 
@@ -34,13 +36,19 @@ export default function InquiryPage() {
     }
 
     try {
-      const { error } = await supabase.from('inquiries').insert([data]);
-      if (error) throw error;
+      await addDoc(collection(db, 'inquiries'), {
+        ...data,
+        status: 'new',
+        created_at: serverTimestamp(),
+      });
+
       setStatus('success');
-      e.currentTarget.reset();
+      form.reset();
     } catch (err: any) {
       setStatus('error');
-      setErrorMsg(err.message || 'Something went wrong. Please try again or contact us directly.');
+      setErrorMsg(
+        err.message || 'Something went wrong. Please try again or contact us directly.'
+      );
     }
   };
 
