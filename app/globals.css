@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 97%;
+    --foreground: 20 18% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 18% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 18% 12%;
+
+    --primary: 146 52% 26%;
+    --primary-foreground: 40 40% 98%;
+    --primary-soft: 144 45% 92%;
+
+    --secondary: 150 20% 42%;
+    --secondary-foreground: 40 40% 98%;
+
+    --accent: 36 88% 50%;
+    --accent-foreground: 20 18% 12%;
+    --accent-soft: 38 90% 94%;
+
+    --muted: 42 22% 93%;
+    --muted-foreground: 28 12% 42%;
+
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 40 40% 98%;
+
+    --success: 142 55% 38%;
+    --success-foreground: 40 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 20 18% 12%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 146 52% 26%;
+
+    --radius: 0.85rem;
+
+    --chart-1: 146 52% 34%;
+    --chart-2: 36 88% 50%;
+    --chart-3: 150 20% 42%;
+    --chart-4: 28 70% 56%;
+    --chart-5: 190 45% 40%;
+  }
+
+  .dark {
+    --background: 150 18% 8%;
+    --foreground: 40 30% 94%;
+    --card: 150 16% 11%;
+    --card-foreground: 40 30% 94%;
+    --popover: 150 16% 11%;
+    --popover-foreground: 40 30% 94%;
+
+    --primary: 142 48% 52%;
+    --primary-foreground: 150 30% 8%;
+    --primary-soft: 144 30% 18%;
+
+    --secondary: 150 14% 45%;
+    --secondary-foreground: 40 30% 94%;
+
+    --accent: 36 80% 56%;
+    --accent-foreground: 150 30% 8%;
+    --accent-soft: 38 40% 18%;
+
+    --muted: 150 12% 16%;
+    --muted-foreground: 40 12% 65%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 30% 94%;
+
+    --success: 142 50% 48%;
+    --success-foreground: 150 30% 8%;
+    --warning: 38 80% 56%;
+    --warning-foreground: 150 30% 8%;
+
+    --border: 150 12% 20%;
+    --input: 150 12% 20%;
+    --ring: 142 48% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass {
+    background: hsl(var(--background) / 0.7);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+  .glass-dark {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-scale.reveal-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-left.reveal-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-right.reveal-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 999px;
+  border: 2px solid hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Floating */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(6deg); }
+}
+@keyframes float-y-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(18px) rotate(-5deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-float-y { animation: float-y 7s ease-in-out infinite; }
+.animate-float-y-2 { animation: float-y-2 9s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 26s linear infinite; }
+.animate-gradient-pan {
+  background-size: 200% 200%;
+  animation: gradient-pan 8s ease infinite;
+}
