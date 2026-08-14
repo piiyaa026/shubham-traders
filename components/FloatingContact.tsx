@@ -39,7 +39,7 @@ export function FloatingContact() {
               className="flex items-center gap-3 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
             >
               <Phone className="h-5 w-5" />
-              Call Now
+              Call
             </a>
           </motion.div>
         )}
